@@ -7,8 +7,7 @@ versionstr "Byakuren Hijiri uses her amazing Buddhist magic and teaches you the 
 caption "Byakuren Hijiri uses her amazing Buddhist magic and teaches you the dharma"
 language english
 
-; fuck around with resolution first
-;underline 579
+rmenu "`Save Game",save,"`Load Game",load,"`Hide Text",windowerase,"` Quit ",end
 
 ; effect speed
 numalias effect_fst,400
@@ -125,55 +124,81 @@ stralias byak,"assets/characters/scanbyakkie.png"
 
 ; background sprites
 stralias temple,"assets/backgrounds/temple.png"
+stralias woods,"assets/backgrounds/woods.png"
 
 game
 
 *start
 ; will keep experimenting with this
 ;setwindow 16,16,30,20,26,26,0,2,20,1,1,#999999,0,0,799,599
-;setwindow4 16,16,620,20,20,20,0,0,20,1,1,#999999,0,0,1279,959,1
-
+setwindow4 24,24,1279,20,40,40,0,2,20,1,1,#999999,0,0,1279,959,1
 
 setcursor 0,":l/3,160,2;assets/utility/cursor0.bmp",0,0
 setcursor 1,":l/3,160,2;assets/utility/cursor1.bmp",0,0
 
+*gamestart
+; resetting the state of the game
+stop
+csp -1
+print 1
+cl a,1
+
+*menuloop
+; The :s means that instead of loading a file we are drawing a text sprite. The 40,35,0 is passing in arguments like with a normal command; in this case the character width, the character height and additional X-spacing between characters. Then, after the semicolon we are putting two colour values, one for normal and one for moused-over, and then text. For the text we are entering 1-byte character mode.
+lsp 1,":s/40,35,0;#FFFFFF#A9A9A9`Start game",590,470
+lsp 2,":s/40,35,0;#FFFFFF#A9A9A9`Load game",610,510
+lsp 3,":s/40,35,0;#FFFFFF#A9A9A9`Quit",710,550
+; The "spbtn" command can create a button from a sprite by taking the sprite ID and linking it to a button ID:
+spbtn 1,1
+spbtn 2,2
+spbtn 3,3
+btnwait %1
+print 1
+if %1 == 0 goto *menuloop
+if %1 == -1 goto *menuloop
+if %1 == 1 csp -1 : bg black,crossfade_fst : goto *aftermenu
+if %1 == 2 csp -1 : bg black,crossfade_fst : systemcall load
+if %1 == 3 end
+goto *menuloop
+
+*aftermenu
+
+; the start of the script
 bg black,0
 
 ;lsp 0,byak,0,0
 ;msp 0,100,0
 ;print 1
-;gosub *mvspr 0,100
 
 `Aughhhhhhhh.@
 wait 1000
 `My head is so woozy...\
 wait 1000
 `Man.@ 
-`It's strangely cold, too.\
+`It's strangely cold, too.@
 wait 1000
-`...@
+`...\
 `Actually,@
 wait 500
-`I'm freezing.\
-`I need to just...@
+`I think I'm freezing!\
+quakex 15,300
+`I need to...@
+wait 500
+`..just...@
+wait 500
+`...open my eyes...\
 wait 1000
-`...open my eyes.\
-wait 3000
-
-bg temple,mosaic_slw
 
 textoff
 
+bg woods,mosaic_slw
 delay 1000
 
-csp -1
-erasetextwindow 1
+lsp 0,byak,0,0
+msp 0,100,0
+print 1
+`text text text text text text text text text text text text text text text text\
+
 bg black,crossfade_mid
 
-end
-
-*mvspr
-getparam %0,%1
-msp %0,%1,0
-print 1
-return
+goto *gamestart
