@@ -131,7 +131,7 @@ game
 *start
 ; will keep experimenting with this
 ;setwindow 16,16,30,20,26,26,0,2,20,1,1,#999999,0,0,799,599
-setwindow4 24,24,1279,20,40,40,0,2,20,1,1,#999999,0,0,1279,959,1
+setwindow4 24,24,1270,20,40,40,0,2,20,1,1,#999999,0,0,1279,959,1
 
 setcursor 0,":l/3,160,2;assets/utility/cursor0.bmp",0,0
 setcursor 1,":l/3,160,2;assets/utility/cursor1.bmp",0,0
@@ -174,17 +174,21 @@ bg black,0
 wait 1000
 `My head is so woozy...\
 wait 1000
-`Man.@ 
-`It's strangely cold, too.@
-wait 1000
-`...\
+`Man.@
+`It's strangely cold, too.\
+wait 500
 `Actually,@
 wait 500
-`I think I'm freezing!\
+`I think I'm freezing...\
 quakex 15,300
-`I need to...@
+`Hahhh... Brrbrbrbrbrbr...@
+`Where is my blanket?@
+`Everything is so cold and slimy...@
+`What the hell is going on here?\
+wait 1000
+`I think I just...@
 wait 500
-`..just...@
+`..need to...@
 wait 500
 `...open my eyes...\
 wait 1000
@@ -194,10 +198,14 @@ textoff
 bg woods,mosaic_slw
 delay 1000
 
-lsp 0,byak,0,0
-msp 0,100,0
-print 1
-`text text text text text text text text text text text text text text text text\
+texton
+
+`Huh, what?!!!
+quakex 15,300
+
+; lsp 0,byak,0,0
+; msp 0,100,0
+; print 1
 
 bg black,crossfade_mid
 
